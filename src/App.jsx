@@ -4,31 +4,55 @@ import { Hero, About, Skills, Projects, Journey, Contact, Footer } from './secti
 import { Navbar } from './components'
 import './App.css'
 
-// Saved choice first, otherwise follow the OS setting.
-const getInitialTheme = () => {
-  try {
-    const saved = localStorage.getItem('theme')
-    if (saved) return saved
-  } catch {
-    /* storage unavailable */
-  }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
+// The theme follows the viewer's system (light/dark) setting, live.
+// Clicking the toggle overrides it; picking the same theme as the system
+// again clears the override, so the site goes back to following the system.
+const CHOICE_KEY = 'theme-choice'
+const media = window.matchMedia?.('(prefers-color-scheme: dark)')
+const systemTheme = () => (media?.matches ? 'dark' : 'light')
 
-function App() {
-  const [theme, setTheme] = useState(getInitialTheme)
-  const [activeSection, setActiveSection] = useState('home')
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
+const storage = {
+  get: () => {
     try {
-      localStorage.setItem('theme', theme)
+      localStorage.removeItem('theme') // old key that always pinned the theme
+      return localStorage.getItem(CHOICE_KEY)
+    } catch {
+      return null
+    }
+  },
+  set: (value) => {
+    try {
+      if (value) localStorage.setItem(CHOICE_KEY, value)
+      else localStorage.removeItem(CHOICE_KEY)
     } catch {
       /* storage unavailable */
     }
+  }
+}
+
+function App() {
+  const [system, setSystem] = useState(systemTheme)
+  const [choice, setChoice] = useState(storage.get)
+  const [activeSection, setActiveSection] = useState('home')
+  const theme = choice ?? system
+
+  useEffect(() => {
+    if (!media) return
+    const onChange = () => setSystem(systemTheme())
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
-  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    const override = next === system ? null : next
+    setChoice(override)
+    storage.set(override)
+  }
 
   return (
     <MotionConfig reducedMotion="user">
