@@ -69,9 +69,7 @@ export const about = {
     'ended up building web and mobile apps along the way.',
     "These days I'm way more into **game development**. I like making things that " +
     "are fun to play, and I'm picking up new tools as I go."
-  ],
-  languagesTitle: 'Languages I Use',
-  languages: ['Java', 'C++', 'JavaScript', 'TypeScript', 'PHP', 'Dart']
+  ]
 }
 
 export const contact = {

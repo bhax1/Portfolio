@@ -1,4 +1,4 @@
-import { Card, Reveal, SectionHead, TechPill } from '../components'
+import { Card, Reveal, SectionHead } from '../components'
 import useActiveSection from '../hooks/useActiveSection'
 import { profile, about } from '../data'
 
@@ -23,13 +23,6 @@ const About = ({ setActiveSection }) => {
               {about.paragraphs.map((p, i) => (
                 <p key={i}>{renderRich(p)}</p>
               ))}
-
-              <p className="md-h md-h2">## {about.languagesTitle}</p>
-              <div className="pill-row">
-                {about.languages.map((lang) => (
-                  <TechPill key={lang} name={lang} />
-                ))}
-              </div>
             </div>
           </Card>
         </Reveal>
