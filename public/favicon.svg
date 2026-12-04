@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- bhax1 favicon: pixel ">_" prompt on GitHub-dark -->
+  <rect x="0.5" y="0.5" width="15" height="15" rx="3" fill="#0d1117" stroke="#30363d" shape-rendering="geometricPrecision"/>
+  <g fill="#e6edf3">
+    <rect x="2" y="3" width="2" height="2"/>
+    <rect x="4" y="5" width="2" height="2"/>
+    <rect x="6" y="7" width="2" height="2"/>
+    <rect x="4" y="9" width="2" height="2"/>
+    <rect x="2" y="11" width="2" height="2"/>
+  </g>
+  <rect x="10" y="11" width="4" height="2" fill="#39d353"/>
+</svg>
